@@ -1,0 +1,38 @@
+Minikube – Learning Summary
+What is Minikube?
+- A tool to run a local Kubernetes cluster for learning and testing.
+- I installed it using Chocolatey on Windows and started it from Git Bash using minikube start.
+What I learned:
+1. Deployment: Manages application deployments and creates ReplicaSets.
+2. ReplicaSet: Maintains the desired number of Pods. Recreates Pods if they are deleted or fail.
+3. Pod: Smallest deployable unit in Kubernetes. Runs one or more containers.
+4. Scheduler: Assigns newly created, unscheduled Pods to suitable Worker Nodes.
+5. Kubelet: Ensures assigned Pods and their containers are running on the node.
+6. Namespace: Logically organizes Kubernetes resources within a cluster.
+7. Service: Provides a stable way to access Pods, even when Pod IPs change.
+8. NodePort: Exposes a Service through a port on the Kubernetes node.
+-------------------------------------------------------------------------------------------
+
+Hands-on practice:
+- Created a hello-node Deployment using an agnhost container image.
+- Troubleshot a RunContainerError caused by Git Bash converting Linux paths into Windows paths.
+- Exposed the Deployment using a NodePort Service.
+- Accessed the application through the Minikube URL in a browser.
+- Practiced kubectl get pods, kubectl get deployments and kubectl get services.
+
+Commands :
+
+minikube start
+minikube status
+kubectl get nodes
+kubectl get pods
+kubectl get deployments
+kubectl get services
+kubectl get namespaces
+kubectl describe pod POD_NAME
+kubectl describe service SERVICE_NAME
+kubectl scale deployment hello-node --replicas=3
+minikube service hello-node --url
+
+-----------------------------------------------------------------------------------------
+Key takeaway: Minikube helped me understand the basic Kubernetes workflow: Deployment → ReplicaSet → Pod → Scheduler → Worker Node → Service → Application Access.
